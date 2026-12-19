@@ -1,0 +1,13 @@
+{
+  "cloudEventsVersion": "0.1",
+  "eventType": "com.oraclecloud.objectstorage.createobject",
+  "source": "ObjectStorage",
+  "eventID": "example-create-1",
+  "data": {
+    "resourceName": "incoming/example.zip",
+    "additionalDetails": {
+      "bucketName": "example",
+      "namespace": "example"
+    }
+  }
+}

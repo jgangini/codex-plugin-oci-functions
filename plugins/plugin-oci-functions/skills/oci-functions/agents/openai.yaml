@@ -1,0 +1,4 @@
+interface:
+  display_name: "OCI Functions Workbench"
+  short_description: "Develop, test and diagnose OCI Functions."
+  default_prompt: "Use $oci-functions to prepare and test this Function and its Deploy Studio image inputs."

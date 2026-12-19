@@ -1,0 +1,16 @@
+[project]
+name = "oci-function"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["fdk==0.1.130"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "pytest-asyncio>=0.25,<2"]
+oci = ["oci-cli>=3,<4"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_default_fixture_loop_scope = "function"

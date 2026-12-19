@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "plugin-oci-functions",
+  "version": "0.1.4",
+  "description": "Develop, test and diagnose OCI Functions and prepare immutable Deploy Studio image inputs.",
+  "author": {
+    "name": "Joel Gangini",
+    "url": "https://github.com/jgangini"
+  },
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "OCI Functions Workbench",
+        "shortDescription": "Build and test OCI Functions",
+        "longDescription": "Scaffold Python Functions, test a local event with the FDK, build Linux images, resolve an OCIR release and diagnose invocation logs.",
+        "developerName": "Joel Gangini",
+        "category": "OCI",
+        "capabilities": [
+          "Interactive",
+          "Write"
+        ],
+        "brandColor": "#C74634",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png",
+        "defaultPrompt": [
+          "Prepara una OCI Function y prueba un evento local.",
+          "Diagnostica una invocación y prepara los identificadores de imagen para Deploy Studio."
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+**
+!Dockerfile
+!func.py
+!app/
+!app/**
+!requirements.txt

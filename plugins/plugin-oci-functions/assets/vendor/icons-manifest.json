@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "icons": [
+    {
+      "file": "lucide-braces.svg",
+      "label": "braces",
+      "category": "",
+      "aliases": [],
+      "status": "pinned",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/1ef60af944de207e0d5176905a0759ba12e6ee8d/icons/braces.svg",
+      "archive_member": "icons/braces.svg",
+      "archive_sha256": null,
+      "sha256": "671889b33535ef743abd1c92f029c5195d2b15f56575d2301dde8a7df465585d",
+      "preparation": {
+        "profile": "standard",
+        "removed": [],
+        "metadata_removed": 0,
+        "rights_notices": [],
+        "styles_inlined": 0,
+        "viewbox_from_dimensions": false,
+        "contrast": "review-on-both",
+        "source_sha256": "4180c1c93504e1220e60a53411f7d7d2cdda5361f68f5210202a0380eb011431"
+      },
+      "library": "lucide",
+      "name": "braces",
+      "theme": "default",
+      "bundled_sha256": "0271c0ae303a6126195c73a9ec5b725facf1c3d71f7dd27444f0548709faba39",
+      "color": "#C74634"
+    }
+  ]
+}

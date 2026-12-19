@@ -1,0 +1,7 @@
+.oci/
+.source/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pem
+.env
