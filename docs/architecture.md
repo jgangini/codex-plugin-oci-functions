@@ -13,9 +13,9 @@ OCI Functions Workbench runs on the developer's machine. The Codex [skill](../pl
 
 ## What the image test proves
 
-[![The smoke command checks a local image, runs the FDK in an isolated container and verifies the returned status and JSON.](assets/fdk.svg)](assets/fdk.svg)
+[![The smoke command checks a local image, runs the FDK in an isolated container and verifies the returned status and JSON.](assets/fdk.png)](assets/fdk.png)
 
-[Download the interactive diagram](assets/fdk.html) and open it in a browser to explore the components and their notes. The viewer includes the Archify and font notices.
+[Open the vector diagram](assets/fdk.svg) or [download the interactive diagram](assets/fdk.html) and open it in a browser to explore the components and their notes. The viewer includes the Archify and font notices.
 
 Follow the solid arrows from `smoke` to the response check. The dashed arrow carries the outcome back to the command. A handler that passes the local fixture can still fail here if the image is missing an import or declares the wrong entrypoint.
 
