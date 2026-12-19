@@ -54,6 +54,10 @@ class DistributionTests(unittest.TestCase):
                 result = subprocess.run(cmd, cwd=temp, capture_output=True, text=True, check=True)
                 self.assertEqual(expected, json.loads(result.stdout)["created"])
             self.assertIn("name: demo", (Path(temp) / "demo/func.yaml").read_text())
+            for name in ("object-create.json", "compute-launch.json",
+                         "streaming_test_message.json", "streaming_expected.json"):
+                self.assertEqual((projects.TEMPLATE / "fixtures" / name).read_bytes(),
+                                 (Path(temp) / "demo/fixtures" / name).read_bytes())
 
     def test_conflicting_file_preserved_without_partial_init(self):
         with tempfile.TemporaryDirectory() as temp:

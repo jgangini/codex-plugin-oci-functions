@@ -51,7 +51,7 @@ def parser():
 DESCRIPTIONS = {"init": "Create a project from the packaged Python FDK template",
                 "bootstrap": "Synchronize project dependencies using the checked-in uv.lock",
                 "test": "Exercise the project's tests with its locked environment",
-                "invoke": "Run a JSON fixture through the local FDK",
+                "invoke": "Run an OCI event or Streaming batch through the local FDK",
                 "build": "Build and load a linux/amd64 image locally",
                 "smoke": "Check an approved local image's FDK entrypoint with Docker networking disabled",
                 "doctor": "Inspect project readiness and optionally read the OCI compartment",

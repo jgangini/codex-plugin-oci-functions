@@ -4,11 +4,11 @@
 
 <h3 align="center">OCI Functions Workbench</h3>
 
-<p align="center">Build a Python function for Oracle Cloud Infrastructure and check how it handles an event before deploying it.</p>
+<p align="center">Build a Python function for Oracle Cloud Infrastructure and test OCI Events, including Object Storage notifications, and Streaming batches before deploying it.</p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-165D63?style=flat-square" alt="MIT license"></a>
-  <a href="plugins/plugin-oci-functions/plugin.json"><img src="https://img.shields.io/badge/Plugin-0.1.4-C74634?style=flat-square" alt="Plugin version 0.1.4"></a>
+  <a href="plugins/plugin-oci-functions/plugin.json"><img src="https://img.shields.io/badge/Plugin-0.2.0-C74634?style=flat-square" alt="Plugin version 0.2.0"></a>
 </p>
 
 <p align="center"><strong>Technologies</strong></p>
@@ -41,9 +41,11 @@ uv run --no-project --python 3.12 python $cli init --root $fnRoot --name example
 uv run --no-project --python 3.12 python $cli bootstrap --root $fnRoot
 uv run --no-project --python 3.12 python $cli test --root $fnRoot
 uv run --no-project --python 3.12 python $cli invoke --root $fnRoot --event "$fnRoot/fixtures/object-create.json"
+uv run --no-project --python 3.12 python $cli invoke --root $fnRoot --event "$fnRoot/fixtures/compute-launch.json"
+uv run --no-project --python 3.12 python $cli invoke --root $fnRoot --event "$fnRoot/fixtures/streaming_test_message.json"
 ```
 
-Expect two passing tests and a response containing `{"eventID": "example-create-1", "status": "accepted"}`. The sample validates the event identifier. It does not fetch a file or write to a bucket. Keep `$fnRoot` for the [tutorial](docs/tutorial.md).
+After pytest passes, check the two event IDs (`example-create-1` and `example-launch-1`) and the [Streaming batch](docs/testing.md#test-a-streaming-batch). Expect three records with one insert, one update and one delete. The example counts changes locally without fetching objects or writing to a database. Keep `$fnRoot` for the [tutorial](docs/tutorial.md).
 
 ## What to check before deployment
 
@@ -56,7 +58,7 @@ Expect two passing tests and a response containing `{"eventID": "example-create-
 ## Documentation
 
 - [Installation](docs/installation.md) covers the CLI, OCI Local and the standalone plugin.
-- [Tutorial](docs/tutorial.md) traces an accepted event and a rejection.
+- [Tutorial](docs/tutorial.md) traces a single event, a batch and a rejection.
 - [Architecture](docs/architecture.md) shows where the function runs and what crosses the container boundary.
 - [Testing](docs/testing.md) covers the plugin suite, project tests and image verification.
 - [Operations](docs/operations.md) explains how to check a registry image and find an invocation in logs.

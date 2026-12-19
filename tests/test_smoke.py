@@ -48,6 +48,17 @@ class SmokeTests(unittest.TestCase):
         self.assertNotIn("fixture-correlation-4711", str(run.args[0]))
         self.assertEqual([self.entry, {"id": "fixture-correlation-4711"}, {"ok": True}], json.loads(run.kwargs["input"]))
 
+    def test_batch_keeps_record_order_and_metadata(self):
+        self.args.root = projects.TEMPLATE
+        self.args.event = Path("fixtures/streaming_test_message.json")
+        self.args.expect = Path("fixtures/streaming_expected.json")
+        projects.smoke(self.args)
+        entry, records, expected = json.loads(self.run.call_args.kwargs["input"])
+        self.assertEqual(self.entry, entry)
+        self.assertEqual([100, 101, 102], [r["offset"] for r in records])
+        self.assertEqual(len(records), expected["records"])
+        self.assertEqual({"I": 1, "U": 1, "D": 1}, expected["operations"])
+
     def test_fixture_pair_and_directory_required_before_docker(self):
         self.args.event = Path("../outside.json")
         for expected in (None, Path("expected.json")):
@@ -90,6 +101,10 @@ class SmokeTests(unittest.TestCase):
             self.assertEqual(("POST", "/call", {"key": "example"}), (method, route, json.loads(body)))
             start.return_value.terminate.assert_called_once()
             start.return_value.wait.assert_called_once_with(timeout=5)
+            reply.status = 400
+            reply.read.return_value = b"Invalid event"
+            with self.assertRaisesRegex(ValueError, "got 400"):
+                probe.smoke(self.entry, [], {})
 
     def test_response_requires_exact_json_and_http_success(self):
         expected = {"ok": True, "id": 3}

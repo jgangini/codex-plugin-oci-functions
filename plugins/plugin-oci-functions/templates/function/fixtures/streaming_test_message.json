@@ -1,0 +1,26 @@
+[
+  {
+    "stream": "inventory",
+    "partition": "0",
+    "key": "aXRlbS00Mg==",
+    "value": "eyJvcF90eXBlIjoiSSIsImFmdGVyIjp7ImlkIjo0Miwic3RvY2siOjJ9fQ==",
+    "offset": 100,
+    "timestamp": 1735689600000
+  },
+  {
+    "stream": "inventory",
+    "partition": "0",
+    "key": "aXRlbS00Mg==",
+    "value": "eyJvcF90eXBlIjoiVSIsImJlZm9yZSI6eyJpZCI6NDIsInN0b2NrIjoyfSwiYWZ0ZXIiOnsiaWQiOjQyLCJzdG9jayI6M319",
+    "offset": 101,
+    "timestamp": 1735689600001
+  },
+  {
+    "stream": "inventory",
+    "partition": "0",
+    "key": "aXRlbS00Mg==",
+    "value": "eyJvcF90eXBlIjoiRCIsImJlZm9yZSI6eyJpZCI6NDIsInN0b2NrIjozfX0=",
+    "offset": 102,
+    "timestamp": 1735689600002
+  }
+]

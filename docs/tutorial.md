@@ -4,7 +4,7 @@ Use a synthetic event to verify that the handler returns the same event ID a cal
 
 ## Prepare the example
 
-Complete the [quick start](../README.md#quick-start) in PowerShell and keep the same session. It sets `$cli` and `$fnRoot`, installs the locked dependencies into the example project and runs its two tests. The [installation guide](installation.md) explains the optional Codex setup.
+Complete the [quick start](../README.md#quick-start) in PowerShell and keep the same session. It sets `$cli` and `$fnRoot`, installs the locked dependencies into the example project and runs its pytest suite. The [installation guide](installation.md) explains the optional Codex setup.
 
 ## Trace the accepted event
 
@@ -24,6 +24,12 @@ The first line of application output is `example-create-1`. The handler returns 
 {"eventID": "example-create-1", "status": "accepted"}
 ```
 
+## Compare a single event with a batch
+
+Repeat the invocation with `"$fnRoot/fixtures/compute-launch.json"`. The Compute event returns `example-launch-1`. The same single-event contract applies across OCI services.
+
+Now pass `"$fnRoot/fixtures/streaming_test_message.json"` to `--event`. The array represents a Service Connector Hub delivery. Check the response against [streaming_expected.json](../plugins/plugin-oci-functions/templates/function/fixtures/streaming_expected.json). For a negative test, change the second value to `!` in a copy. A single invalid Base64 field rejects the entire batch. See [Testing](testing.md#test-a-streaming-batch) for the original example.
+
 ## Check a missing identifier
 
 Write a separate fixture so the original stays available. An empty object is valid JSON but has no `eventID`.
@@ -39,6 +45,6 @@ Expect `Invalid event` and a nonzero exit code. The CLI may also report that the
 
 ## How the decision works
 
-[The invocation helper](../plugins/plugin-oci-functions/templates/function/invoke_local.py) reads the fixture and calls the FDK test harness. [The handler](../plugins/plugin-oci-functions/templates/function/func.py) parses the JSON. [The event validator](../plugins/plugin-oci-functions/templates/function/app/events.py) requires a nonblank string identifier. On rejection the handler returns HTTP 400, which the [project tests](../plugins/plugin-oci-functions/templates/function/tests/test_handler.py) check directly.
+[The invocation helper](../plugins/plugin-oci-functions/templates/function/invoke_local.py) reads the fixture and calls the FDK test harness. [The handler](../plugins/plugin-oci-functions/templates/function/func.py) parses the JSON. [The event validator](../plugins/plugin-oci-functions/templates/function/app/events.py) requires a nonblank string identifier for individual events and checks each record in a batch. On rejection the handler returns HTTP 400, which the [project tests](../plugins/plugin-oci-functions/templates/function/tests/test_handler.py) check directly.
 
-Both fixtures stay in the temporary project. The example does not store the event or contact Object Storage. To check what will actually ship, continue with the [image test](testing.md#test-the-built-image) and its [container diagram](architecture.md#what-the-image-test-proves).
+The fixtures stay in the temporary project. The example does not store the event or contact Object Storage. To check what will actually ship, continue with the [image test](testing.md#test-the-built-image) and its [container diagram](architecture.md#what-the-image-test-proves).

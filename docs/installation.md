@@ -32,7 +32,7 @@ codex plugin list --marketplace oci-functions-local --json
 
 ## Use the installed plugin
 
-In Codex, select **OCI Functions Workbench** and specify your Function project directory. For example, ask it to create an example Python Function in a new directory, run the two project tests and invoke the included synthetic event locally. The [skill](../plugins/plugin-oci-functions/skills/oci-functions/SKILL.md) resolves the packaged CLI. Creating a local project requires filesystem write access. Publishing an image or running a deployment requires separate approval.
+In Codex, select **OCI Functions Workbench** and specify your Function project directory. For example, ask it to create an example Python Function in a new directory, run pytest and invoke the included events and Streaming batch locally. The [skill](../plugins/plugin-oci-functions/skills/oci-functions/SKILL.md) resolves the packaged CLI. Creating a local project requires filesystem write access. Publishing an image or running a deployment requires separate approval.
 
 ## Package assets
 

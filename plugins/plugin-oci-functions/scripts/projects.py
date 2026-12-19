@@ -9,7 +9,9 @@ import subprocess
 TEMPLATE = Path(__file__).resolve().parents[1] / "templates" / "function"
 FILES = (".dockerignore", ".gitignore", "Dockerfile", "func.yaml", "func.py",
          "pyproject.toml", "uv.lock", "requirements.txt", "app/events.py",
-         "fixtures/object-create.json", "tests/test_handler.py", "invoke_local.py")
+         "fixtures/object-create.json", "fixtures/compute-launch.json",
+         "fixtures/streaming_test_message.json", "fixtures/streaming_expected.json",
+         "tests/test_handler.py", "invoke_local.py")
 
 
 def init(args):

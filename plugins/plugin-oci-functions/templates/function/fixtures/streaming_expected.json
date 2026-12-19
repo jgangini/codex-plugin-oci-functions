@@ -1,0 +1,9 @@
+{
+  "status": "accepted",
+  "records": 3,
+  "operations": {
+    "I": 1,
+    "U": 1,
+    "D": 1
+  }
+}

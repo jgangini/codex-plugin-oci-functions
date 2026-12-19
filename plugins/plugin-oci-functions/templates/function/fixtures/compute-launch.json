@@ -1,0 +1,12 @@
+{
+  "cloudEventsVersion": "0.1",
+  "eventType": "com.oraclecloud.computeapi.launchinstance.begin",
+  "eventTypeVersion": "2.0",
+  "source": "ComputeApi",
+  "eventID": "example-launch-1",
+  "eventTime": "2025-01-01T00:00:00Z",
+  "contentType": "application/json",
+  "data": {
+    "resourceName": "example-instance"
+  }
+}

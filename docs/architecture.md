@@ -8,7 +8,7 @@ OCI Functions Workbench runs on the developer's machine. The Codex [skill](../pl
 | --- | --- | --- |
 | `init` | Copies the [template](../plugins/plugin-oci-functions/templates/function/) and substitutes the function name in `func.yaml`. A conflicting file stops initialization before copying. | [Project commands](../plugins/plugin-oci-functions/scripts/projects.py) resolve template paths relative to the plugin and write into the selected project. |
 | `bootstrap` | Synchronizes packages using `uv.lock`. The optional `--with-oci` group adds the OCI CLI. | uv creates or updates the project's environment. |
-| `test` and `invoke` | Exercise [func.py](../plugins/plugin-oci-functions/templates/function/func.py) with the FDK test fixture. The sample delegates the decision to [app/events.py](../plugins/plugin-oci-functions/templates/function/app/events.py). | The project's Python interpreter runs the handler without a container. |
+| `test` and `invoke` | Exercise [func.py](../plugins/plugin-oci-functions/templates/function/func.py) with the FDK test fixture. The sample delegates the decision to [app/events.py](../plugins/plugin-oci-functions/templates/function/app/events.py). | The project's Python interpreter runs the handler without a container. An object carries one OCI event ID. An array carries a nonempty Streaming batch. The handler returns aggregate counts only after every record passes validation. |
 | `build` | Compares the generated runtime requirements with the lock, then builds a tagged Linux AMD64 image. | Docker Buildx loads the result into the local engine. Custom Dockerfiles can supply their own dependency workflow. |
 
 ## What the image test proves

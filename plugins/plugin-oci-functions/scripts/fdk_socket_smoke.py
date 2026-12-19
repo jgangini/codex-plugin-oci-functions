@@ -38,7 +38,7 @@ def smoke(entrypoint, event, expected):
                        "Fn-Deadline": deadline.isoformat().replace("+00:00", "Z")}
             connection.request("POST", "/call", json.dumps(event), headers)
             reply = connection.getresponse()
-            body = json.loads(reply.read())
+            body = json.loads(reply.read()) if reply.status == 200 else None
             check_response(reply.status, body, expected)
             print("FDK socket HTTP 200 and expected application response.")
     finally:

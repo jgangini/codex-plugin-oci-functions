@@ -10,7 +10,7 @@ From the repository root, run the standard library suite with Python 3.12.
 python -B -m unittest discover -s tests -v
 ```
 
-Version 0.1.4 has 20 checks. They use temporary projects and simulated external commands. This suite needs neither a Docker daemon nor an OCI account.
+The checks use temporary projects and simulated external commands. This suite needs neither a Docker daemon nor an OCI account.
 
 | Test file | What it checks |
 | --- | --- |
@@ -27,22 +27,31 @@ uv run --no-project --python 3.12 python $cli doctor --root $fnRoot
 uv run --no-project --python 3.12 python $cli test --root $fnRoot
 ```
 
-`doctor` checks for uv, `pyproject.toml`, `uv.lock`, `func.yaml` and `Dockerfile`. It lists tool paths. A missing Docker or Fn executable alone does not fail that check. The scaffold's two tests expect an accepted event with the original ID and HTTP 400 for a missing ID.
+`doctor` checks for uv, `pyproject.toml`, `uv.lock`, `func.yaml` and `Dockerfile`. It lists tool paths. A missing Docker or Fn executable alone does not fail that check. The generated pytest suite checks both Object Storage and Compute events, missing IDs, binary messages, malformed batches and mixed inputs. Existing handlers stay intact when you rerun `init`. Compare the template in a fresh directory before updating an existing project.
 
 ## Test a Streaming batch
 
 The [Service Connector Hub example](https://github.com/jgangini/oracle-cloud/tree/098428ba467e4fa88d7676189313877a24546d14/oci-service-connector-hub-oci-streaming) and the [generated test](../plugins/plugin-oci-functions/templates/function/tests/test_handler.py) both use `pytest.mark.asyncio` and `fixtures.setup_fn_call`. The [template](../plugins/plugin-oci-functions/templates/function/func.yaml) keeps schema version `20180708` and the same FDK entrypoint. It uses the project's Docker image, 256 MB of memory and a 30-second timeout by default.
 
-The [Streaming fixture](https://github.com/jgangini/oracle-cloud/blob/098428ba467e4fa88d7676189313877a24546d14/oci-service-connector-hub-oci-streaming/streaming_test_message.json) contains an array of three records. The sample handler accepts a single object with an `eventID`, so that array returns HTTP 400. The plugin does not bundle those records or run the example's database writes.
+The [original streaming_test_message.json](https://github.com/jgangini/oracle-cloud/blob/098428ba467e4fa88d7676189313877a24546d14/oci-service-connector-hub-oci-streaming/streaming_test_message.json) stays outside the plugin. The [synthetic batch](../plugins/plugin-oci-functions/templates/function/fixtures/streaming_test_message.json) has the same envelope. Each record needs nonblank `stream` and `partition` strings, nonnegative integer `offset` and `timestamp`, and a nonempty Base64 `value`. The Base64 `key` may be absent or null. Malformed records, empty arrays and mixed batches return HTTP 400.
 
-For a project that consumes Streaming, first implement its batch handler. Create a synthetic `fixtures/streaming_test_message.json` under `$fnRoot` using your connector's fields and encoded data. Keep external writes behind a test double. Exercise the handler locally from PowerShell.
+Run the synthetic batch locally. To add the original to pytest, save the linked raw JSON in a separate directory and run the second block there with the same PowerShell session.
 
 ```powershell
-$batch = Join-Path $fnRoot 'fixtures/streaming_test_message.json'
-uv run --no-project --python 3.12 python $cli invoke --root $fnRoot --event $batch
+uv run --no-project --python 3.12 python $cli invoke --root $fnRoot --event "$fnRoot/fixtures/streaming_test_message.json"
 ```
 
-In the project's asynchronous test, check the expected result for each record and the behavior for malformed input. A 200 response alone cannot establish that every record was processed.
+```powershell
+$previous = $env:OCI_STREAMING_TEST_FILE
+try {
+  $env:OCI_STREAMING_TEST_FILE = (Resolve-Path ./streaming_test_message.json -ErrorAction Stop).Path
+  uv run --no-project --python 3.12 python $cli test --root $fnRoot
+} finally {
+  $env:OCI_STREAMING_TEST_FILE = $previous
+}
+```
+
+Both cases must match `{"status":"accepted","records":3,"operations":{"I":1,"U":1,"D":1}}`. The handler reads `op_type` from decoded JSON. Binary data and unrecognized operations count as `other`. The response omits keys and message bodies. Counts describe messages received. The template does not execute DML or deduplicate retries. Before adding writes, validate the whole batch and handle repeated deliveries by stream, partition and offset.
 
 ## Test the built image
 
@@ -62,6 +71,7 @@ For a custom response, supply both files relative to `--root`. This example uses
 ```powershell
 Set-Content -LiteralPath "$fnRoot/fixtures/expected.json" -Encoding ascii -Value '{"eventID":"example-create-1","status":"accepted"}'
 uv run --no-project --python 3.12 python $cli smoke --root $fnRoot --image $image --event fixtures/object-create.json --expect fixtures/expected.json
+uv run --no-project --python 3.12 python $cli smoke --root $fnRoot --image $image --event fixtures/streaming_test_message.json --expect fixtures/streaming_expected.json
 ```
 
 | Symptom | Next check |
